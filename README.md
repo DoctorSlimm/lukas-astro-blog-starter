@@ -49,9 +49,34 @@ Drafts in a public GitHub repository are visible in the source, even when exclud
 | Post layout | [src/layouts/PostDetails.astro](src/layouts/PostDetails.astro) |
 | Posts per page | `postPerPage` in [src/config.ts](src/config.ts) |
 
-## Deploy
+## Deploy to Vercel
 
-Import your own repository into Vercel. Use the repo root, Astro preset, `npm run build` and output folder `dist`. Set `website` in [site.json](site.json) to your final domain, including `https://`, then build again. Serve `dist/` at the root of your domain. To host under a subpath such as `/blog/`, configure Astro’s base and adjust root-relative links and asset paths first.
+1. **Import your copy.** In [Vercel](https://vercel.com/new), select the GitHub repository you created from this template. Confirm the production branch, usually `main`.
+2. **Check the root directory.** Leave it blank or keep `./`. This starter has `package.json` and `astro.config.ts` at the repository root. Only choose a subfolder if you moved the app into one.
+3. **Check the build settings.** Vercel should detect Astro. Leave all four **Override** switches off. You can review these under **Settings → Build and Deployment**.
+
+| Setting | What to check |
+| --- | --- |
+| Framework Preset | Astro |
+| Build Command | `npm run build` runs `astro build` |
+| Output Directory | `dist` |
+| Install Command | Automatic, using the committed `package-lock.json` |
+| Development Command | Astro default (`astro dev`) |
+| Ignored Build Step | Automatic |
+| Environment Variables | None required for the starter |
+
+**Node.js version.** This repo’s `.nvmrc` uses Node 22 locally. The `>=22` range in [package.json](package.json) lets Vercel select a newer major version. To match Node 22 exactly, set `engines.node` to `"22.x"` in your copy, select **22.x** in Vercel and redeploy. [Vercel explains how the package setting takes precedence](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).
+
+### Before you share the link
+
+- [ ] Click **Deploy**. Check that the production deployment is **Ready** and shows the commit you expect.
+- [ ] Pick your public URL. Use the production `.vercel.app` address or [add a custom domain](https://vercel.com/docs/domains/working-with-domains/add-a-domain) under **Settings → Domains** and verify DNS.
+- [ ] Replace `https://example.com` in [site.json](site.json) with that exact URL, including `https://`. Push the change to your production branch so Astro rebuilds the canonical links, RSS feed, sitemap and social image URLs.
+- [ ] Open the homepage, `/posts/`, `/rss.xml` and `/sitemap-index.xml`. Check that the feed and sitemap point to your domain. After publishing your first post, open its direct URL in a private window.
+
+**Hosting at `/blog/`?** Root Directory selects a source folder. The starter serves the site at `/`. For a subpath, configure Astro’s `base`, update root-relative links and asset paths, and route that prefix to the built site.
+
+### Test locally
 
 Run `npm run check` for type checks. Run `npm run build` followed by `npm run preview` to see production output. Check `/posts/`, `/tags/`, `/rss.xml` and `/sitemap-index.xml`. Search matches titles and descriptions.
 
